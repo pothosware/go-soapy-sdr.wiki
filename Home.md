@@ -3,15 +3,21 @@
 This project is the binding of SoapySDR APIs to Go
 
 # SoapySDR Version
-The current binding is based on the version v0.7.x of Soapy SDR. The binding is following SoapySDR major and minor. However the patch number is specific to the binding.
+The latest version of the binding is based on the current development version of SoapySDR (~v0.7.2 / ~v0.8.0). 
+
+The binding versioning scheme is roughly following SoapySDR major and minor. However the patch number is specific to the binding. So, for example, with SoapySDR v0.7.2 you can use go-bindings v0.7.4.
 
 # Status
-Almost all APIs of *Soapy SDR* are accessible from. The main APIs not binded are the DirectBufferAccess APIs. 
-As they are using array of void*, it is probably safer to not use them for now with the Go binding.
+Almost all APIs of SoapySDR are accessible (see part exceptions nonetheless). 
 
 The original documentation has been adapted to Go and should be usable without issue.
 
-The error management is also more "Go-ish" than the original C API. 
+The error management is modified to be more "Go-ish" than the original C API. 
+
+## Limitations
+As of now:
+* The supported stream types are CU8, CS8, CU16, CS16, CF32 and CF64. It should be fairly easy to add more if needed.
+* The DirectBufferAccess APIs are not binded
 
 # Usage
 There are two main "objects" usable from Go:
@@ -22,12 +28,8 @@ Contrary to the original version, and to comply with Go typing, streams are also
 handling can be clearly exposed. For example, one implementation of the Stream interface is the struct `SDRStreamCU8`. 
 In this case, the read and write methods are based an uint8 array, greatly simplifying the client part.
 
-As of now, the supported stream types are CU8, CS8, CU16, CS16, CF32 and CF64. It should be fairly easy to add more if 
-needed.
-
-Arrays for receiving data and flags MUST be allocated before calling read and write functions. Note that it is, for now, 
-the responsibility of the caller to allocate the good size. When receiving separated measures for I and Q
-such as in CU8, CS8, CU16, CS16, if asked a single data, Soapy SDR will return two measures. For example reading a
+Arrays for receiving data and flags MUST be allocated before calling read and write functions. Note that it is, for now, the responsibility of the caller to allocate the good size. When receiving separated measures for I and Q
+such as in CU8, CS8, CU16, CS16, if asked a single data, SoapySDR will return two measures. For example reading a
 a single CS8 data needs an array of 2 int8.
 
 # Build
